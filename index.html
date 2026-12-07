@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arena FPS</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="login" class="overlay">
+  <div class="card">
+    <h1>ARENA FPS</h1>
+    <p class="sub">Sem e-mail: só usuário e senha</p>
+    <input id="user" placeholder="usuário (3-16: letras, números, _)" maxlength="16" autocomplete="username">
+    <input id="pass" type="password" placeholder="senha (mín. 6 caracteres)" autocomplete="current-password">
+    <div class="row">
+      <button id="btnLogin">Entrar</button>
+      <button id="btnSignup" class="alt">Criar conta</button>
+    </div>
+    <button id="btnGuest" class="ghost">Entrar como convidado</button>
+    <button id="btnOffline" class="ghost">Jogar offline (só bots)</button>
+    <div id="loginErr" class="err"></div>
+  </div>
+</div>
+
+<div id="menu" class="overlay hidden">
+  <div class="card">
+    <h1>ARENA FPS</h1>
+    <p class="sub">Olá, <b id="who"></b></p>
+    <button id="btnPlay">JOGAR</button>
+    <ul class="keys">
+      <li><b>WASD</b> mover &nbsp; <b>Shift</b> andar devagar</li>
+      <li><b>Mouse</b> mirar &nbsp; <b>Clique</b> atirar (segure)</li>
+      <li><b>R</b> recarregar &nbsp; <b>Tab</b> placar &nbsp; <b>Esc</b> pausar</li>
+    </ul>
+    <div id="lb"></div>
+    <button id="btnLogout" class="ghost">Sair</button>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="dmg"></div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+  <div id="hm"></div>
+  <div id="top">
+    <span class="t0" id="sA">0</span><span class="vs">:</span><span class="t1" id="sB">0</span>
+  </div>
+  <div id="info"><b id="myteam"></b><br><span id="net"></span></div>
+  <div id="feed"></div>
+  <div id="msg"></div>
+  <div id="banner"></div>
+  <div id="bottom">
+    <div class="hpwrap"><div id="hpbar"></div><span id="hp">100</span></div>
+    <div id="ammo">30 / ∞</div>
+  </div>
+  <div id="board" class="hidden"></div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
