@@ -69,7 +69,8 @@ export class Bot {
 
   shoot(t) {
     const a = this.a, o = { x: a.pos.x, y: 1.6, z: a.pos.z };
-    const ty = Math.random() < 0.15 * this.skill ? 1.65 : 1.15;
+    const top = t.crouch ? 1.4 : 1.85;
+    const ty = Math.random() < 0.15 * this.skill ? top - 0.2 : top * 0.62;
     let dx = t.pos.x - o.x, dy = ty - o.y, dz = t.pos.z - o.z;
     const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
     const sp = (1 - this.skill) * 0.06 + 0.006 + (a.moving ? 0.012 : 0) + (t.moving ? 0.01 : 0);
