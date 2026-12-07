@@ -1,6 +1,6 @@
 // ===== Cole aqui os dados do seu projeto Supabase (Project Settings > API) =====
-export const SUPABASE_URL = "COLE_AQUI_A_PROJECT_URL";
-export const SUPABASE_ANON_KEY = "COLE_AQUI_A_ANON_PUBLIC_KEY";
+export const SUPABASE_URL = "https://wnkeydnncsdvolffvaiw.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_I2WoDRQMQ00hONLA1qkK5Q_OV__Ayij";
 
 // Login sem e-mail: o "usuário" vira um e-mail falso interno (usuario@dominio)
 export const FAKE_EMAIL_DOMAIN = "arenafps.app";
