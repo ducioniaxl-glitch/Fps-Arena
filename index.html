@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arena FPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -27,22 +30,50 @@
 </div>
 
 <div id="menu" class="overlay hidden">
-  <div class="card">
-    <h1>ARENA FPS</h1>
-    <p class="sub">Olá, <b id="who"></b></p>
-    <button id="btnPlay">JOGAR</button>
-    <ul class="keys">
-      <li><b>WASD</b> mover &nbsp; <b>Shift</b> andar devagar</li>
-      <li><b>Mouse</b> mirar &nbsp; <b>Clique</b> atirar (segure)</li>
-      <li><b>R</b> recarregar &nbsp; <b>Tab</b> placar &nbsp; <b>Esc</b> pausar</li>
-    </ul>
-    <div id="lb"></div>
-    <button id="btnLogout" class="ghost">Sair</button>
+  <div class="card wide">
+    <div class="mhead">
+      <h1>ARENA FPS</h1>
+      <p class="sub">Olá, <b id="who"></b></p>
+    </div>
+
+    <div class="loadout">
+      <section>
+        <h2 class="sec">Escolha sua arma</h2>
+        <div id="wgrid" class="wgrid" role="group" aria-label="Armas"></div>
+      </section>
+      <section>
+        <div id="wdetail" class="wdetail" aria-live="polite"></div>
+        <div id="wnote" class="wnote"></div>
+      </section>
+    </div>
+
+    <div class="mfoot">
+      <div class="mleft">
+        <ul class="keys">
+          <li><b>WASD</b> mover &nbsp; <b>Shift</b> andar devagar</li>
+          <li><b>Mouse</b> mirar &nbsp; <b>Clique</b> atirar &nbsp; <b>Botão direito</b> zoom</li>
+          <li><b>R</b> recarregar &nbsp; <b>Tab</b> placar &nbsp; <b>Esc</b> pausar</li>
+        </ul>
+        <label class="gfx">Gráficos
+          <select id="gfx">
+            <option value="high">Alto</option>
+            <option value="mid">Médio</option>
+            <option value="low">Baixo (sem sombras)</option>
+          </select>
+        </label>
+        <div id="lb"></div>
+      </div>
+      <div class="mright">
+        <button id="btnPlay">JOGAR</button>
+        <button id="btnLogout" class="ghost">Sair</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <div id="hud" class="hidden">
   <div id="dmg"></div>
+  <div id="scope"></div>
   <div id="crosshair"><i></i><i></i><i></i><i></i></div>
   <div id="hm"></div>
   <div id="top">
@@ -54,7 +85,7 @@
   <div id="banner"></div>
   <div id="bottom">
     <div class="hpwrap"><div id="hpbar"></div><span id="hp">100</span></div>
-    <div id="ammo">30 / ∞</div>
+    <div id="ammobox"><div id="wname"></div><div id="ammo">30 / ∞</div></div>
   </div>
   <div id="board" class="hidden"></div>
 </div>

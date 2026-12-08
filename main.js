@@ -1,5 +1,6 @@
 import { configured, sb, signUp, signIn, guest, currentUser, signOut, displayName, saveStats, leaderboard } from './auth.js';
 import * as Game from './game.js';
+import { WEAPONS, weaponById, iconSVG, statBars, hex } from './weapons.js';
 
 const $ = id => document.getElementById(id);
 let session = null;
@@ -42,8 +43,36 @@ $('btnGuest').onclick = () => run(() => guest());
 $('btnOffline').onclick = () => { session = { uid: 'offline', name: 'Offline', online: false }; $('who').textContent = 'Offline (só bots)'; show('menu'); };
 $('pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnLogin').click(); });
 
+// ---------- escolha de arma ----------
+let picked = Game.getLoadout();
+
+function renderDetail() {
+  const w = weaponById(picked), active = Game.activeWeapon();
+  const d = $('wdetail');
+  d.style.setProperty('--ac', hex(w.color));
+  d.innerHTML = `<div class="wbig">${iconSVG(w)}</div><h3>${esc(w.name)}</h3><div class="wcls">${esc(w.cls)}</div><p>${esc(w.blurb)}</p>`
+    + '<div class="bars">' + statBars(w).map(([n, v]) => `<div class="bar"><span>${n}</span><i><b style="width:${v}%"></b></i></div>`).join('') + '</div>'
+    + `<div class="wmeta">${w.mag} balas · recarga ${w.reload.toFixed(1)} s · ${w.auto ? 'automática' : 'semiautomática'}${w.pellets > 1 ? ` · ${w.pellets} chumbos` : ''}</div>`;
+  $('wnote').textContent = active && active !== picked ? 'A nova arma entra no seu próximo respawn.' : '';
+}
+
+function pick(id) {
+  picked = id;
+  for (const b of $('wgrid').children) b.setAttribute('aria-pressed', String(b.dataset.id === id));
+  renderDetail();
+}
+
+$('wgrid').innerHTML = WEAPONS.map(w =>
+  `<button type="button" class="wcard" data-id="${w.id}" style="--ac:${hex(w.color)}" aria-pressed="false">${iconSVG(w)}<span class="wn">${esc(w.name)}</span><span class="wc">${esc(w.cls)}</span></button>`).join('');
+$('wgrid').onclick = e => { const b = e.target.closest('.wcard'); if (b) pick(b.dataset.id); };
+pick(picked);
+
+$('gfx').value = Game.getQuality();
+$('gfx').onchange = e => Game.setQuality(e.target.value);
+
 $('btnPlay').onclick = () => {
   if (!session) return;
+  Game.setLoadout(picked);
   Game.begin(session, sb);
   $('btnPlay').textContent = 'CONTINUAR';
   Game.lock();
@@ -58,7 +87,7 @@ $('btnLogout').onclick = async () => {
 
 document.addEventListener('pointerlockchange', () => {
   const l = document.pointerLockElement === $('c');
-  if (session) { $('menu').classList.toggle('hidden', l); if (!l) loadBoard(); }
+  if (session) { $('menu').classList.toggle('hidden', l); if (!l) { loadBoard(); renderDetail(); } }
   $('hud').classList.toggle('hidden', !session || $('btnPlay').textContent !== 'CONTINUAR');
 });
 
